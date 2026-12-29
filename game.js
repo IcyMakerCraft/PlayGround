@@ -121,7 +121,7 @@
     $('game-tip').textContent=runRescues ? `You brought ${runRescues} new friend${runRescues===1?'':'s'} home! Here’s a 5 coin thank-you.` : 'A fresh day, a fresh chance to make a friend.';
     $('canvas-overlay').querySelector('.overlay-kicker').textContent=runRescues?`${runRescues} NEW FRIEND${runRescues===1?'':'S'} FOUND`:'A NEW LITTLE ADVENTURE';
     $('canvas-overlay').querySelector('h2').innerHTML=runRescues?'Look who\'s<br><em>home!</em>':'Rescue the<br><em>misunderstood.</em>';
-    $('canvas-overlay').querySelector('p').textContent=runRescues?`You found ${runRescues} grumbly friend${runRescues===1?'':'s'} and brought them safely to Buttonwood. Your kindness earned 5 bonus coins!`:'The grumbly critters aren’t bad — they just need a place to belong. Boing on by, then bring them home!';
+    $('canvas-overlay').querySelector('p').textContent=runRescues?`You found ${runRescues} grumbly friend${runRescues===1?'':'s'} and brought them safely to Buttonwood. Your kindness earned 5 bonus coins!`:'Little critters are causing trouble — jump on them to calm them down, then bring them home!';
     $('canvas-overlay').querySelector('#start-run span').textContent='Head out exploring';
     showToast(runRescues?`${runRescues} friend${runRescues===1?'':'s'} welcomed home · +5 coins`:'Back in Buttonwood · +5 coins');
   }
