@@ -45,7 +45,7 @@ function extractImages(data) {
 
 function dataUrl(image) { return `data:${image.mime};base64,${image.data}`; }
 
-async readJson(req) {
+async function readJson(req) {
   let body = '';
   for await (const chunk of req) body += chunk;
   if (body.length > 2_000_000) throw new Error('Request is too large');
