@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>MineWorld</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <div id="sky-vignette"></div>
+  <div id="crosshair"><span></span><span></span></div>
+
+  <div id="hud">
+    <div id="topbar">
+      <div class="brand"><div class="cube-logo"></div><div>MINE<span>WORLD</span></div></div>
+      <div id="coords">X 0 &nbsp; Y 0 &nbsp; Z 0</div>
+      <div id="stats"><div class="stat hearts">♥ ♥ ♥ ♥ ♥</div><div class="stat hunger">◆ ◆ ◆ ◆ ◆</div></div>
+    </div>
+    <div id="hotbar"></div>
+  </div>
+
+  <div id="start-screen">
+    <div class="title-card">
+      <div class="title-stack"><div class="title-shadow">MINEWORLD</div><div class="title">MINEWORLD</div></div>
+      <div class="subtitle">BLOCK ADVENTURE</div>
+    </div>
+    <button id="play-button"><span class="play-icon">▶</span> PLAY</button>
+    <div class="start-hint">WASD to move · Mouse to look · Left click mine · Right click place</div>
+  </div>
+
+  <div id="pause-screen" class="hidden">
+    <h1>PAUSED</h1>
+    <button id="resume-button">RESUME</button>
+  </div>
+
+  <div id="touch-controls">
+    <div id="joystick"><div id="stick"></div></div>
+    <div class="touch-actions"><button id="touch-jump">▲</button><button id="touch-place">＋</button><button id="touch-mine">⛏</button></div>
+  </div>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>
