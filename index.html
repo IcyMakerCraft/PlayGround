@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f6efe3" />
+  <title>Buttonwood — little heroes, big village</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500;600&family=DM+Sans:wght@400;500;600;700;800&family=Lilita+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Buttonwood home">
+        <span class="brand-mark">✿</span><span>buttonwood<span class="brand-dot">.</span></span>
+      </a>
+      <div class="top-center"><span class="season-dot"></span> THE LITTLE KINGDOM <span class="top-divider">/</span> DAY 04</div>
+      <div class="wallet"><span class="coin-icon">✦</span><span id="coin-count">18</span><span class="wallet-label">COINS</span></div>
+    </header>
+
+    <main>
+      <section class="game-layout">
+        <div class="game-column">
+          <div class="scene-topline">
+            <div class="scene-heading"><span class="chapter-icon" id="chapter-icon">⌂</span><div><h1 id="scene-title">Buttonwood Village</h1><p id="scene-subtitle">A tiny home for unlikely friends</p></div></div>
+            <div class="scene-actions"><span class="status-pill" id="scene-status"><i></i> SAFE & SUNNY</span><button class="sound-button" id="sound-toggle" aria-label="Toggle sound">♫</button></div>
+          </div>
+          <div class="game-frame" id="game-frame">
+            <canvas id="game" width="960" height="540" aria-label="Buttonwood platform game"></canvas>
+            <div class="canvas-hud" id="canvas-hud" hidden>
+              <div class="hud-chip"><span class="hud-world">WORLD 1–1</span><span class="hud-level" id="level-name">MOSSY MEADOW</span></div>
+              <div class="hud-progress"><span id="progress-fill"></span></div>
+              <div class="hud-rescues"><span>♥</span><b id="level-rescues">0</b><small>FOUND</small></div>
+            </div>
+            <div class="canvas-toast" id="canvas-toast" hidden></div>
+            <div class="canvas-overlay" id="canvas-overlay">
+              <div class="overlay-card">
+                <span class="overlay-kicker">A NEW LITTLE ADVENTURE</span>
+                <h2>Rescue the<br><em>misunderstood.</em></h2>
+                <p>The grumbly critters aren't bad — they just need a place to belong. Boing on by, then bring them home!</p>
+                <button class="primary-button" id="start-run"><span>Head out exploring</span><b>→</b></button>
+                <span class="overlay-note">A + D / ← → TO MOVE &nbsp;·&nbsp; SPACE TO JUMP</span>
+              </div>
+              <span class="overlay-spark spark-one">✦</span><span class="overlay-spark spark-two">✳</span>
+            </div>
+          </div>
+          <div class="game-foot">
+            <div class="foot-tip"><span class="tip-star">✦</span><span id="game-tip">Tip: a gentle hop is all it takes to make a new friend.</span></div>
+            <div class="keyboard-hint"><kbd>←</kbd><kbd>→</kbd> move <kbd class="space-key">SPACE</kbd> jump</div>
+          </div>
+          <div class="touch-controls" aria-label="Touch controls">
+            <div class="touch-move"><button data-control="left" aria-label="Move left">←</button><button data-control="right" aria-label="Move right">→</button></div>
+            <button class="touch-jump" data-control="jump" aria-label="Jump">JUMP <span>↑</span></button>
+          </div>
+        </div>
+
+        <aside class="village-card">
+          <div class="aside-head"><div><span class="eyebrow">YOUR LITTLE CORNER</span><h2>The village</h2></div><span class="village-badge">✿</span></div>
+          <div class="village-art" id="village-art">
+            <div class="art-label"><span class="live-dot"></span><span id="village-count-label">YOUR VILLAGE</span></div>
+            <div class="villager-stage" id="villager-stage"></div>
+            <div class="village-caption"><span id="village-message">Your story starts here.</span><span class="village-count"><b id="rescued-count">0</b> / 8 friends</span></div>
+          </div>
+          <div class="village-stats">
+            <div class="stat-item"><span class="stat-icon stat-home">⌂</span><div><b id="stat-homes">1</b><small>COZY HOMES</small></div></div>
+            <div class="stat-item"><span class="stat-icon stat-heart">♡</span><div><b id="stat-friends">0</b><small>NEW FRIENDS</small></div></div>
+          </div>
+          <div class="village-quote"><span>“</span><p id="friend-quote">Every little heart deserves a place to bloom.</p></div>
+          <button class="map-button" id="village-button" hidden>← Return to village</button>
+        </aside>
+      </section>
+
+      <section class="wardrobe-section">
+        <div class="wardrobe-title"><div><span class="eyebrow">MAKE THEM YOURS</span><h2>Meet your adventurer</h2></div><span class="wardrobe-help">Each friend has their own look & a little special knack.</span></div>
+        <div class="wardrobe-grid">
+          <div class="character-picker" id="character-picker"></div>
+          <div class="closet-panel">
+            <div class="closet-heading"><div><span class="closet-glyph">✧</span><div><h3>The little closet</h3><span>Find a fit that feels like you.</span></div></div><span class="closet-count" id="closet-count">1 / 6</span></div>
+            <div class="item-list" id="item-list"></div>
+          </div>
+          <div class="player-card" id="player-card">
+            <div class="player-preview" id="player-preview"><span class="preview-spark">✦</span></div>
+            <div class="player-details"><span class="eyebrow">YOUR HERO</span><h3 id="hero-name">Mallow</h3><p id="hero-description">A hop-first, ask-later kind of hero.</p><div class="trait-line"><span class="trait-icon">↗</span><span id="hero-trait">SUPER BOUNCE</span></div></div>
+          </div>
+        </div>
+      </section>
+      <footer><span>BUTTONWOOD <i>✿</i> MADE FOR LITTLE ADVENTURES</span><span>NO BAD EGGS. JUST NEW FRIENDS.</span></footer>
+    </main>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
