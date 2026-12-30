@@ -34,11 +34,24 @@ async function googleInteractions(body) {
 
 function extractImages(data) {
   const found = [];
-  if (data.output_image?.data) found.push({ mime:data.output_image.mime_type || 'image/png', data:data.output_image.data });
+  const seen = new Set();
+  function add(content) {
+    const mimeType = content.mime_type || content.mimeType || 'image/png';
+    let encoded = content.data;
+    if (!encoded && typeof content.image_url === 'string') {
+      const match = content.image_url.match(/^data:([^;]+);base64,(.+)$/s);
+      if (match) { mimeType = match[1]; encoded = match[2]; }
+    }
+    if (encoded && !seen.has(encoded)) { seen.add(encoded); found.push({ mime:mimeType, data:encoded }); }
+  }
+  if (data.output_image?.data) add(data.output_image);
   for (const step of data.steps || []) {
     for (const content of step.content || []) {
-      if (content.type === 'image' && content.data) found.push({ mime:content.mime_type || 'image/png', data:content.data });
+      if (content.type === 'image' || content.type === 'image_url' || content.mime_type?.startsWith('image/')) add(content);
     }
+  }
+  for (const content of data.outputs || []) {
+    if (content.type === 'image' || content.mime_type?.startsWith('image/')) add(content);
   }
   return found;
 }
@@ -73,9 +86,9 @@ const server = createServer(async (req, res) => {
       const { prompt='', style='', ratio='16:9' } = await readJson(req);
       if (!prompt.trim()) return json(res, 400, { error:'Prompt is required.' });
       const enhanced = `${prompt.trim()}, ${style ? style + ' visual style' : 'cinematic visual style'}, professional composition, detailed lighting, premium quality`;
-      const data = await googleInteractions({ model:imageModel, input:[{ type:'text', text:enhanced }], response_format:{ type:'image', mime_type:'image/png', aspect_ratio:ratio } });
+      const data = await googleInteractions({ model:imageModel, input:[{ type:'text', text:enhanced }], response_format:{ type:'image', mime_type:'image/png', aspect_ratio:ratio, image_size:'1K' } });
       const images = extractImages(data).map(dataUrl);
-      if (!images.length) throw new Error('Google did not return image data.');
+      if (!images.length) throw new Error('Google did not return image data. Check that the Nano Banana model is enabled for this API key and account.');
       return json(res, 200, { images });
     }
 
