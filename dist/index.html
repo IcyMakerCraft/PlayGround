@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creatify — AI Maker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --ink:#17191f; --muted:#777a84; --line:#e8e8ec; --purple:#7357df; --soft:#f7f7f9; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:'DM Sans',sans-serif; color:var(--ink); background:#f5f5f7; }
+    button,input,textarea { font:inherit; }
+    button { cursor:pointer; }
+    .shell { min-height:100vh; display:grid; grid-template-columns:232px 1fr; }
+    aside { background:#fff; border-right:1px solid var(--line); padding:22px 16px; display:flex; flex-direction:column; position:fixed; width:232px; height:100vh; z-index:5; }
+    .brand { display:flex; align-items:center; gap:10px; padding:2px 8px 25px; font:800 20px 'Manrope'; }
+    .brand-mark { width:31px;height:31px;border-radius:9px;background:linear-gradient(135deg,#9c82ff,#5a3dbe);display:grid;place-items:center;color:#fff;box-shadow:0 6px 16px #7758d93d; }
+    .brand-mark svg { width:18px; }
+    nav { display:flex; flex-direction:column; gap:5px; }
+    .nav-item { border:0;background:none;color:#737680;border-radius:9px;padding:11px 12px;display:flex;align-items:center;gap:11px;text-align:left;font-weight:600; }
+    .nav-item svg { width:18px;height:18px;stroke-width:1.8; }
+    .nav-item.active { color:#6045cb;background:#f0edfb; }
+    .nav-item:hover { background:#f7f7fa; }
+    .side-bottom { margin-top:auto; }
+    .usage { display:none; }
+    main { grid-column:2; min-width:0; }
+    header { height:72px; background:rgba(255,255,255,.94); border-bottom:1px solid var(--line); display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:0 34px;position:sticky;top:0;z-index:4; }
+    .avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(145deg,#ffc4a3,#7d5a4a);border:3px solid #fff;box-shadow:0 0 0 1px #ddd}
+    .content { max-width:1180px;margin:auto;padding:34px 42px 50px; }
+    .title-row { display:flex;align-items:center;justify-content:space-between;margin-bottom:24px }.title-row h1{font:800 28px 'Manrope';margin:0}.title-row p{margin:5px 0 0;color:var(--muted);font-size:14px}
+    .tabs { display:flex;gap:7px; }.tab{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 13px;display:flex;align-items:center;gap:8px;color:#777a84;font-weight:700;font-size:13px}.tab.active{color:#6045cb;border-color:#cabff2;background:#f7f5fd}.tab svg{width:15px;height:15px}
+    .workspace { display:grid;grid-template-columns:minmax(300px,410px) 1fr;gap:20px;align-items:start }.panel{background:#fff;border:1px solid var(--line);border-radius:14px}
+    .creator { padding:20px }.field-label{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin:0 0 9px}.field-label span{color:#aaa;color:#9699a3;font-weight:500}
+    textarea{width:100%;height:132px;resize:none;border:1px solid #dedee5;border-radius:10px;padding:12px 13px;outline:none;color:#33343a;font-size:13px;line-height:1.55}textarea:focus{border-color:#9280df;box-shadow:0 0 0 3px #7357df12}.prompt-tools{display:flex;justify-content:flex-end;gap:7px;margin:8px 0 17px}.icon-btn{width:31px;height:31px;border:1px solid var(--line);background:#fff;border-radius:8px;color:#777a84;display:grid;place-items:center}.icon-btn svg{width:15px;height:15px}.icon-btn:hover{border-color:#b9ace8;color:#6045cb}
+    .control-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}.select-box{position:relative}.select-box label{display:block;font-size:12px;font-weight:700;margin-bottom:8px}.select{height:40px;border:1px solid #dedee5;border-radius:9px;padding:0 10px;display:flex;align-items:center;justify-content:space-between;font-size:12px}.select svg{width:14px;height:14px;color:#999}
+    .style-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.style-card{height:68px;border:1px solid var(--line);border-radius:9px;overflow:hidden;position:relative;cursor:pointer}.style-card.active{border:2px solid #7357df}.style-card img{width:100%;height:100%;object-fit:cover}.style-card span{position:absolute;left:6px;bottom:5px;color:#fff;font-size:9px;font-weight:700;text-shadow:0 1px 5px #000}.style-card:nth-child(1):after{content:'';position:absolute;inset:0;background:linear-gradient(transparent,#6a3c5799)}
+    .generate{width:100%;height:44px;border:0;border-radius:9px;margin-top:17px;background:linear-gradient(100deg,#7a60df,#6547ca);color:#fff;font-weight:700;box-shadow:0 8px 18px #7357df26;display:flex;align-items:center;justify-content:center;gap:8px}.generate svg{width:16px}.generate.loading{opacity:.75}.generate.loading span{animation:pulse 1s infinite}@keyframes pulse{50%{opacity:.55}}
+    .canvas{min-height:532px;padding:18px}.canvas-head{height:34px;display:flex;justify-content:space-between;align-items:flex-start}.canvas-head h2{font-size:13px;margin:2px 0 0}.canvas-actions{display:flex;gap:7px}.canvas-actions button{width:31px;height:31px;border:1px solid var(--line);background:#fff;border-radius:8px;display:grid;place-items:center;color:#777}.canvas-actions svg{width:14px;height:14px}
+    .preview-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.generated{height:215px;border-radius:10px;position:relative;overflow:hidden;background-size:cover;background-position:center;transition:.25s}.generated:nth-child(1){grid-column:1/-1;height:260px}.generated:hover{filter:brightness(.98);transform:translateY(-1px)}.generated .tag{position:absolute;left:10px;top:10px;padding:5px 8px;border-radius:6px;background:rgba(255,255,255,.86);font-size:9px;font-weight:700;backdrop-filter:blur(5px)}
+    .empty{display:none;height:455px;place-items:center;text-align:center;color:#9a9ca5}.empty svg{width:38px;height:38px;margin-bottom:8px}.preview-grid.hidden{display:none}.empty.show{display:grid}
+    .mobile-bar{display:none}
+    .ai-status{display:none;align-items:center;gap:8px;margin:10px 0 0;padding:9px 10px;border-radius:8px;background:#f5f2ff;color:#6547ca;font-size:11px;font-weight:700}.ai-status.show{display:flex}.ai-status i{width:7px;height:7px;border-radius:50%;background:#7357df;box-shadow:0 0 0 4px #7357df18;animation:aiPulse 1.2s infinite}@keyframes aiPulse{50%{opacity:.35}}
+    @media(max-width:900px){.shell{grid-template-columns:74px 1fr}aside{width:74px;padding:20px 10px}.brand{justify-content:center;padding-left:0;padding-right:0}.brand span,.nav-item span,.usage,.side-bottom{display:none}.nav-item{justify-content:center}.nav-item svg{width:20px}.workspace{grid-template-columns:330px 1fr}.content{padding:28px 24px}.style-grid{grid-template-columns:repeat(2,1fr)}.style-card:nth-child(n+5){display:none}}
+    @media(max-width:680px){body{background:#fff}.shell{display:block}aside{display:none}main{width:100%}.mobile-bar{position:fixed;bottom:0;left:0;right:0;height:68px;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;z-index:10;padding-bottom:env(safe-area-inset-bottom)}.mobile-bar button{border:0;background:none;color:#9699a3;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px}.mobile-bar button.active{color:#684bd1}.mobile-bar svg{width:21px;height:21px}header{height:58px;padding:0 16px}.credits{height:34px;font-size:12px}.avatar{width:34px;height:34px}.content{padding:19px 15px 86px}.title-row{align-items:flex-start;flex-direction:column;gap:12px;margin-bottom:16px}.title-row h1{font-size:21px}.title-row p{font-size:12px}.tabs{display:flex;width:100%}.tab{flex:1;justify-content:center;min-height:40px}.workspace{display:block}.creator{border-radius:13px;padding:15px}textarea{height:108px}.canvas{margin-top:12px;padding:12px;min-height:420px}.preview-grid{gap:7px}.generated:nth-child(1){height:210px}.generated{height:150px}.control-row{margin-bottom:14px}.style-grid{grid-template-columns:repeat(4,1fr)}.style-card{height:58px}.style-card:nth-child(n+5){display:block}}
+  </style>
+</head>
+<body>
+<div class="shell">
+  <aside>
+    <div class="brand"><div class="brand-mark"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 3l2.7 5.5L20 11l-5.3 2.5L12 19l-2.7-5.5L4 11l5.3-2.5L12 3z"/></svg></div><span>Creatify</span></div>
+    <nav>
+      <button class="nav-item active" data-page="Create"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg><span>Create</span></button>
+      <button class="nav-item" data-page="Projects"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg><span>Projects</span></button>
+      <button class="nav-item" data-page="Assets"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l2.5 2.5L16 9"/></svg><span>My assets</span></button>
+      <button class="nav-item" data-page="Community"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2"/><path d="M3 20c0-4 2.7-7 6-7s6 3 6 7M15 14c3.5-.5 6 1.5 6 5"/></svg><span>Community</span></button>
+    </nav>
+    <div class="side-bottom">
+      <button class="nav-item"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 115 0c0 2-2.5 2-2.5 4M12 17h.01"/></svg><span>Help & support</span></button>
+      <div class="usage"><div class="usage-head"><span>Monthly credits</span><span>68%</span></div><div class="bar"><i></i></div><p>680 of 1,000 credits used</p></div>
+      <button class="nav-item"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 00-.1-1l2-1.5-2-3.4-2.4 1a8 8 0 00-1.7-1L14.5 3h-5l-.3 3a8 8 0 00-1.7 1L5 6l-2 3.5 2 1.5a7 7 0 000 2l-2 1.5L5 18l2.5-1a8 8 0 001.7 1l.3 3h5l.3-3a8 8 0 001.7-1l2.4 1 2-3.4-2-1.5a7 7 0 00.1-1.1z"/></svg><span>Settings</span></button>
+    </div>
+  </aside>
+  <main>
+    <header><div class="avatar"></div></header>
+    <div class="content">
+      <div class="title-row"><div><h1>AI Generator</h1><p>Bring your ideas to life</p></div><div class="tabs"><button class="tab active" data-mode="image"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>Image</button><button class="tab" data-mode="video"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3V9z"/></svg>Video</button></div></div>
+      <div class="workspace">
+        <section class="panel creator">
+          <div class="field-label">Prompt <span id="count">0 / 500</span></div>
+          <textarea id="prompt" maxlength="500" placeholder="Describe what you want to create...">A futuristic glass house in a misty forest, golden sunrise, cinematic architecture</textarea>
+          <div class="prompt-tools"><button class="icon-btn" id="random" title="Surprise me"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button><button class="icon-btn" id="enhance" title="Enhance prompt"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6L12 3zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg></button></div>
+          <div class="ai-status" id="aiStatus"><i></i><span>AI is analyzing your prompt...</span></div>
+          <div class="control-row"><div class="select-box"><label id="firstControlLabel">Ratio</label><div class="select"><span id="ratio">16 : 9</span><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg></div></div><div class="select-box"><label id="secondControlLabel">Quality</label><div class="select"><span id="quality">Ultra HD</span><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg></div></div></div>
+          <div class="field-label">Style</div>
+          <div class="style-grid" id="styles">
+            <div class="style-card active" data-style="cinematic"><img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=300&q=70"><span>Cinematic</span></div>
+            <div class="style-card" data-style="3d"><img src="https://images.unsplash.com/photo-1618005198919-d3d4b5a92ead?auto=format&fit=crop&w=300&q=70"><span>3D Render</span></div>
+            <div class="style-card" data-style="anime"><img src="https://images.unsplash.com/photo-1547895749-888a53bb2a7d?auto=format&fit=crop&w=300&q=70"><span>Anime</span></div>
+            <div class="style-card" data-style="photo"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=300&q=70"><span>Photoreal</span></div>
+          </div>
+          <button class="generate" id="generate"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3zM19 16l.7 2.3L22 19l-2.3.7L19 22l-.7-2.3L16 19l2.3-.7L19 16z"/></svg><span>Generate 4 images</span></button>
+        </section>
+        <section class="panel canvas">
+          <div class="canvas-head"><h2>Preview</h2><div class="canvas-actions"><button title="Download"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></button><button title="More"><svg fill="currentColor" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg></button></div></div>
+          <div class="preview-grid" id="preview">
+            <div class="generated" style="background-image:url('https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1000&q=85')"><span class="tag">1</span></div>
+            <div class="generated" style="background-image:url('https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=600&q=85')"><span class="tag">2</span></div>
+            <div class="generated" style="background-image:url('https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=600&q=85')"><span class="tag">3</span></div>
+          </div>
+          <div class="empty" id="empty"><div><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><p>Your creations will appear here</p></div></div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+<nav class="mobile-bar"><button class="active"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg>Create</button><button><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg>Projects</button><button><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>Assets</button><button><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 3.6-8 8-8s8 3 8 8"/></svg>Profile</button></nav>
+<script>
+const promptEl=document.getElementById('prompt'),count=document.getElementById('count');
+function updateCount(){count.textContent=`${promptEl.value.length} / 500`};updateCount();promptEl.addEventListener('input',updateCount);
+const prompts=["A serene villa floating above lavender clouds, sunrise, soft cinematic lighting","A tiny astronaut tending a glowing greenhouse on Mars","An enchanted library carved inside an ancient redwood tree","A silver sports car driving through neon rain at midnight"];
+document.getElementById('random').onclick=()=>{promptEl.value=prompts[Math.floor(Math.random()*prompts.length)];updateCount()};
+document.getElementById('enhance').onclick=async()=>{const status=document.getElementById('aiStatus');status.classList.add('show');status.querySelector('span').textContent='AI is enhancing composition and lighting...';if(!promptEl.value.trim())promptEl.value="A cinematic dreamscape";try{const r=await fetch('/api/enhance',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:promptEl.value})});const d=await r.json();if(!r.ok)throw new Error(d.error||'Enhancement unavailable');promptEl.value=d.prompt.slice(0,500);updateCount();status.querySelector('span').textContent='Prompt enhanced with AI'}catch(e){status.querySelector('span').textContent=e.message}setTimeout(()=>status.classList.remove('show'),3500)};
+document.querySelectorAll('.style-card').forEach(c=>c.onclick=()=>{document.querySelectorAll('.style-card').forEach(x=>x.classList.remove('active'));c.classList.add('active')});
+let mode='image', apiConfigured=false;
+fetch('/api/config').then(r=>r.json()).then(c=>{apiConfigured=c.configured;if(!apiConfigured){const s=document.getElementById('aiStatus');s.classList.add('show');s.querySelector('span').textContent='AI setup needed: add GOOGLE_API_KEY or GEMINI_API_KEY on the server';}}).catch(()=>{});
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));t.classList.add('active');mode=t.dataset.mode;document.querySelector('#generate span').textContent=mode==='image'?'Generate 4 images':'Generate video';document.getElementById('firstControlLabel').textContent=mode==='image'?'Ratio':'Duration';document.getElementById('ratio').textContent=mode==='image'?'16 : 9':'5 seconds';document.getElementById('secondControlLabel').textContent=mode==='image'?'Quality':'Resolution';document.getElementById('quality').textContent=mode==='image'?'Ultra HD':'1080p';});
+const imageSets=[
+ ['photo-1510798831971-661eb04b3739','photo-1449824913935-59a10b8d2000','photo-1494526585095-c41746248156'],
+ ['photo-1500530855697-b586d89ba3ee','photo-1470770841072-f978cf4d019e','photo-1500534314209-a25ddb2bd429'],
+ ['photo-1519608487953-e999c86e7455','photo-1469474968028-56623f02e42e','photo-1500534314209-a25ddb2bd429']
+];
+let set=0;document.getElementById('generate').onclick=async e=>{const b=e.currentTarget,status=document.getElementById('aiStatus'),preview=document.getElementById('preview');b.classList.add('loading');b.disabled=true;b.querySelector('span').textContent=mode==='video'?'AI rendering video...':'AI creating images...';status.classList.add('show');status.querySelector('span').textContent=mode==='video'?'AI is preparing Gemini Omni Flash video...':'AI is generating images with Nano Banana...';try{const selected=document.querySelector('.style-card.active')?.dataset.style||'cinematic';const ratio=mode==='image'?(document.getElementById('ratio').textContent.replaceAll(' ','')==='16:9'?'16:9':'16:9'):'16:9';const endpoint=mode==='image'?'/api/generate/image':'/api/generate/video';const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:promptEl.value,style:selected,ratio,duration:'5 seconds'})});const d=await r.json();if(!r.ok)throw new Error(d.error||`Generation failed (${r.status})`);if(mode==='image'){const cards=[...preview.querySelectorAll('.generated')];d.images.forEach((src,i)=>{let c=cards[i];if(!c){c=document.createElement('div');c.className='generated';c.innerHTML='<span class="tag">'+(i+1)+'</span>';preview.appendChild(c)}c.style.backgroundImage=`url('${src}')`;c.classList.remove('video-ready')});while(preview.children.length>d.images.length)preview.lastElementChild.remove();status.querySelector('span').textContent=`${d.images.length} AI image${d.images.length===1?'':'s'} ready`}else{status.querySelector('span').textContent='Video generation response received'}setTimeout(()=>status.classList.remove('show'),3500)}catch(error){status.querySelector('span').textContent=error.message||'AI generation failed';setTimeout(()=>status.classList.remove('show'),5000)}finally{b.classList.remove('loading');b.disabled=false;b.querySelector('span').textContent=mode==='image'?'Generate 4 images':'Generate video'}};
+document.querySelectorAll('.nav-item').forEach(n=>n.onclick=()=>{if(n.closest('aside')){document.querySelectorAll('aside .nav-item').forEach(x=>x.classList.remove('active'));n.classList.add('active')}});
+</script>
+</body>
+</html>
