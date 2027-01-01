@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fff8e9"><title>Heartwood Hollow — Hybrid Ranch</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Fredoka:wght@500;600;700&display=swap');
+:root{--ink:#334b43;--muted:#91a092;--paper:#fffdf7;--green:#528c62;--pink:#ed7d92;--gold:#efbd58;--line:#eeeddf;--shadow:0 12px 32px #49674712}*{box-sizing:border-box}body{margin:0;background:#fff8e9;color:var(--ink);font:500 14px 'DM Sans',sans-serif}button{font:inherit;color:inherit;cursor:pointer}.app{max-width:1512px;margin:auto;padding:20px 34px 30px}.topbar{display:flex;align-items:center;gap:22px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:11px;min-width:236px}.logo{width:44px;height:44px;border-radius:15px;background:#e6f4d8;display:grid;place-items:center;font-size:27px}.brand h1{font:700 22px 'Fredoka',sans-serif}.brand small{display:block;color:#9aa99b;font-size:10px;font-weight:800;letter-spacing:1.55px}.nav{display:flex;gap:5px;background:#f2f1e4;padding:5px;border-radius:14px}.nav button{border:0;background:transparent;color:#89968a;font-weight:800;padding:10px 18px;border-radius:10px}.nav button.active{background:white;color:var(--green);box-shadow:0 3px 9px #425a4110}.resources{margin-left:auto;display:flex;gap:9px}.resource{display:flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line);padding:9px 13px;border-radius:13px;font-weight:800}.resource span{font-size:19px}.profile{width:40px;height:40px;display:grid;place-items:center;border-radius:14px;background:#f6dbad;font-size:23px}.page-title{display:flex;align-items:end;justify-content:space-between;margin-bottom:17px}.eyebrow{font-size:10px;color:#95a394;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;margin-bottom:4px}.page-title h2{font:600 26px 'Fredoka',sans-serif}.day-badge{color:#718875;background:#edf3df;border-radius:100px;padding:8px 13px;font-size:11px;font-weight:800}.layout{display:grid;grid-template-columns:220px minmax(400px,1fr) 278px;gap:17px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}.left-panel,.right-panel{padding:16px 13px}.section-heading,.scene-top,.right-top,.subheading,.center-info{display:flex;align-items:center;justify-content:space-between}.section-heading{margin:0 2px 12px}.section-heading h3,.panel-title{font:600 15px 'Fredoka',sans-serif}.section-heading small,.round-count{font-size:10px;color:#9eaa9b;font-weight:800}.level-list{display:grid;gap:8px}.level-card{width:100%;border:1px solid transparent;background:#faf9ef;border-radius:14px;padding:10px 9px;display:flex;gap:10px;align-items:center;text-align:left}.level-card.active{background:#edf5e6;border-color:#cfe2c3;box-shadow:inset 3px 0 #73a974}.level-card.locked{opacity:.52}.level-icon{width:38px;height:38px;border-radius:12px;background:#e3efda;display:grid;place-items:center;font-size:21px;flex:none}.level-card:nth-child(2) .level-icon{background:#f8eaca}.level-card:nth-child(3) .level-icon{background:#e5e9f4}.level-card:nth-child(4) .level-icon{background:#f6e1d8}.level-card:nth-child(5) .level-icon{background:#dcefeb}.level-copy{min-width:0}.level-name{font-weight:800;font-size:12px;white-space:nowrap}.level-sub{color:#99a59a;font-size:10px;margin-top:3px}.level-stars{margin-left:auto;color:var(--gold);font-size:10px}.progress-area{border-top:1px solid #f0efe4;margin-top:16px;padding:14px 2px 0}.progress-label{display:flex;justify-content:space-between;font-size:10px;font-weight:800;color:#839388;margin-bottom:7px}.progress-track{height:6px;border-radius:9px;background:#eff0e5;overflow:hidden}.progress-fill{height:100%;background:linear-gradient(90deg,#85be7d,#badb80);border-radius:9px;transition:width .5s}.hint-card{margin-top:14px;padding:12px;background:#fff5e3;border-radius:13px;color:#8c7854;font-size:10px;line-height:1.5}.hint-card strong{display:block;font:600 12px 'Fredoka',sans-serif;color:#8d7648;margin-bottom:3px}.center-column{min-width:0}.scene-top{margin:0 2px 9px}.location{display:flex;gap:9px;align-items:center}.location-icon{width:35px;height:35px;border-radius:12px;background:#e9f3dc;display:grid;place-items:center;font-size:19px}.location strong{font:600 16px 'Fredoka',sans-serif}.location small{display:block;color:#a0ab9e;font-size:10px;margin-top:2px}.weather{color:#829488;font-size:11px;font-weight:700}.scene-wrap{overflow:hidden;border-radius:20px;position:relative;background:#b8dba4;border:1px solid #d5e5c7;box-shadow:var(--shadow)}canvas{display:block;width:100%;height:auto;touch-action:manipulation}.scene-hud{position:absolute;left:13px;top:13px;display:flex;gap:7px;pointer-events:none}.hud-chip{padding:7px 10px;border:1px solid #ffffffa6;background:#fffdf0e8;border-radius:11px;color:#617765;font-size:10px;font-weight:800}.target-hint{position:absolute;right:13px;top:13px;padding:7px 10px;border-radius:11px;background:#526b4cbb;color:white;font-size:10px;font-weight:700;pointer-events:none}.controls{margin-top:12px;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}.pair-box{display:flex;align-items:center;gap:8px;min-height:50px;padding:8px 11px;background:var(--paper);border:1px solid var(--line);border-radius:14px}.pair-label{font-size:9px;text-transform:uppercase;letter-spacing:1px;color:#9da99c;font-weight:800}.pair-slot{display:flex;align-items:center;gap:5px;min-width:85px;color:#a1ada2;font-size:10px;font-weight:700}.mini-animal{width:29px;height:29px;border-radius:10px;background:#f4f3e8;display:grid;place-items:center;font-size:18px}.plus{color:#cfcebd}.fire-button,.action-button{border:0;border-radius:14px;padding:13px 20px;background:var(--pink);color:white;font-weight:800;box-shadow:0 4px 0 #d5657a,0 8px 15px #e4878c2c}.fire-button:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.4)}.control-note{grid-column:1/-1;color:#9ba79a;font-size:10px;margin:-4px 4px 0}.right-top h3{font:600 16px 'Fredoka',sans-serif}.round-count{background:#f1f3e7;padding:5px 8px;border-radius:8px}.center-card{background:#f4f6e8;border:1px solid #e8edd9;border-radius:15px;padding:12px;margin:12px 0}.center-scene{height:80px;border-radius:11px;background:linear-gradient(#c9e6d0 0 63%,#a9cd93 63%);position:relative;overflow:hidden;display:flex;align-items:end;justify-content:center;gap:8px;padding-bottom:7px}.center-scene:after{content:'🏠';position:absolute;right:16px;bottom:15px;font-size:28px}.center-pet{position:relative;z-index:1;font-size:26px}.center-info strong{font:600 12px 'Fredoka',sans-serif}.center-info span,.parent-count{font-size:10px;color:#93a08f}.parent-count{margin-top:6px;line-height:1.4}.subheading{margin:13px 1px 9px}.subheading strong{font:600 13px 'Fredoka',sans-serif}.subheading span{font-size:9px;color:#a2ab9e;font-weight:700;cursor:pointer}.hybrid-list{display:grid;gap:7px;max-height:226px;overflow:auto}.hybrid-item{display:flex;gap:9px;align-items:center;background:#faf9ef;border:1px solid #f0efe5;border-radius:12px;padding:7px 8px}.hybrid-avatar{height:34px;width:34px;display:grid;place-items:center;background:#fff1e5;border-radius:10px;font-size:19px}.hybrid-item strong{display:block;font-size:10px}.hybrid-item small{display:block;color:#9ba69a;font-size:9px;margin-top:2px}.hybrid-new{margin-left:auto;color:#e5ad4a;font-size:9px;font-weight:800}.empty-state{text-align:center;background:#faf9ef;border-radius:12px;padding:16px 10px;color:#9da89c;font-size:10px;line-height:1.5}.empty-state b{display:block;font:600 12px 'Fredoka',sans-serif;color:#7e907e;margin-bottom:3px}.lab-button{width:100%;border:1px solid #dbe8d3;border-radius:12px;padding:10px;background:#eef5e9;color:#55805a;font-size:11px;font-weight:800}.toast{position:fixed;left:50%;bottom:22px;z-index:30;transform:translate(-50%,18px);opacity:0;pointer-events:none;background:#3e5548;color:#fff;padding:11px 17px;border-radius:14px;transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}.modal-backdrop{position:fixed;inset:0;z-index:20;background:#283f34a6;display:none;place-items:center;padding:16px}.modal-backdrop.open{display:grid}.modal{width:min(520px,100%);max-height:90vh;overflow:auto;background:var(--paper);border-radius:22px;padding:22px;box-shadow:0 20px 70px #1f382c55}.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.modal-head h2{font:600 22px 'Fredoka',sans-serif}.close{border:0;background:#f2f2e7;border-radius:10px;width:34px;height:34px;font-size:19px;color:#839287}.modal-sub{font-size:12px;color:#91a092;margin-bottom:16px;line-height:1.5}.collection-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-height:55vh;overflow:auto}.collection-cell{border:1px solid #efeee4;background:#faf9ef;border-radius:13px;text-align:center;padding:10px 4px}.collection-cell .emoji{font-size:22px}.collection-cell b{display:block;font-size:9px;margin-top:5px}.collection-cell small{font-size:8px;color:#99a498}.collection-cell.undiscovered{opacity:.42;filter:grayscale(1)}.collection-stats{display:flex;gap:8px;margin:12px 0}.stat-pill{flex:1;background:#f5f5e9;border-radius:12px;padding:9px;text-align:center;font-size:10px;color:#8e9b8e}.stat-pill b{display:block;font:600 16px 'Fredoka',sans-serif;color:#57745b;margin-bottom:2px}.footer-note{text-align:center;color:#a3ad9f;font-size:9px;margin-top:13px}
+@media(max-width:1050px){.app{padding:16px 20px 28px}.layout{grid-template-columns:190px minmax(360px,1fr)}.right-panel{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.right-top{grid-column:1/-1}.center-card{margin:10px 0}.hybrid-list{max-height:130px}.brand{min-width:210px}}
+@media(max-width:680px){.app{padding:12px}.topbar{gap:9px;margin-bottom:15px;flex-wrap:wrap}.brand{min-width:unset;flex:1}.brand h1{font-size:19px}.logo{width:39px;height:39px}.resources{order:2;margin:0 auto 0 0}.profile{margin-left:auto}.nav{order:3;width:100%;justify-content:space-around}.nav button{padding:9px 14px;flex:1}.page-title{margin-bottom:12px}.page-title h2{font-size:22px}.day-badge{font-size:9px;padding:7px 9px}.layout{display:flex;flex-direction:column;gap:12px}.center-column{order:1;width:100%}.left-panel{order:2;width:100%;padding:12px}.right-panel{order:3;width:100%;display:block;padding:13px}.level-list{display:flex;overflow-x:auto;padding-bottom:3px}.level-card{min-width:145px}.progress-area{margin-top:9px;padding-top:10px}.hint-card{display:none}.scene-top{margin-bottom:7px}.location strong{font-size:14px}.weather{font-size:9px}.scene-wrap{border-radius:15px}.scene-hud{left:8px;top:8px;gap:4px}.hud-chip,.target-hint{font-size:8px;padding:6px 7px}.target-hint{right:7px;top:8px}.controls{gap:7px}.pair-box{gap:5px;padding:7px;min-width:0}.pair-label{display:none}.pair-slot{min-width:60px;font-size:9px;gap:3px}.mini-animal{width:25px;height:25px;font-size:15px}.fire-button{padding:12px 11px;font-size:11px;white-space:nowrap}.control-note{font-size:9px}.hybrid-list{max-height:180px}.collection-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:380px){.brand small{font-size:8px}.resource{padding:7px 9px}.level-card{min-width:132px}.pair-slot{min-width:52px}.weather{display:none}}
+</style></head><body><div class="app">
+<header class="topbar"><div class="brand"><div class="logo">💗</div><div><h1>Heartwood Hollow</h1><small>HYBRID RANCH</small></div></div><nav class="nav"><button class="active" data-tab="ranch">🌿 &nbsp;Ranch</button><button data-tab="village">🏡 &nbsp;Village</button><button data-tab="collection">📖 &nbsp;Collection</button></nav><div class="resources"><div class="resource"><span>💖</span><b id="heart-count">12</b></div><div class="resource"><span>🪙</span><b id="coin-count">0</b></div></div><div class="profile">🧑‍🌾</div></header>
+<div class="page-title"><div><div class="eyebrow">A little love goes a long way</div><h2 id="page-heading">The breeding meadow</h2></div><div class="day-badge">☀️ &nbsp;A lovely day for love</div></div>
+<main class="layout"><aside class="panel left-panel"><div class="section-heading"><h3>Meadow trail</h3><small id="level-count">1 / 5</small></div><div class="level-list" id="level-list"></div><div class="progress-area"><div class="progress-label"><span>MEADOW MILESTONE</span><span id="progress-text">0 / 3</span></div><div class="progress-track"><div class="progress-fill" id="level-progress"></div></div></div><div class="hint-card"><strong>💡 Rancher's tip</strong>Pick two different animals, then fire a heart to start a brand-new little family!</div></aside>
+<section class="center-column"><div class="scene-top"><div class="location"><div class="location-icon" id="biome-icon">🌼</div><div><strong id="level-name">Sunbeam Meadow</strong><small id="level-description">A perfect first day on the ranch</small></div></div><div class="weather">☀️ &nbsp;22° &nbsp;·&nbsp; Breezy</div></div><div class="scene-wrap"><canvas id="game" width="1100" height="560" aria-label="Animal breeding meadow. Tap two animals then fire a heart."></canvas><div class="scene-hud"><div class="hud-chip" id="habitat-chip">🌿 SUNBEAM MEADOW</div><div class="hud-chip" id="animal-chip">🐱 3 FRIENDS</div></div><div class="target-hint" id="target-hint">TAP TWO FRIENDS</div></div><div class="controls"><div class="pair-box"><span class="pair-label">YOUR PAIR</span><div class="pair-slot" id="slot-one"><span class="mini-animal">?</span><span>Choose an animal</span></div><span class="plus">+</span><div class="pair-slot" id="slot-two"><span class="mini-animal">?</span><span>Choose an animal</span></div></div><button class="fire-button" id="fire-button" disabled>💘 Fire hearts!</button><div class="control-note" id="control-note">Tap any two different animals in the meadow to pair them up.</div></div></section>
+<aside class="panel right-panel"><div class="right-top"><h3>🏡 &nbsp;Your hybrid village</h3><span class="round-count" id="hybrid-count">0 BABIES</span></div><div><div class="center-card"><div class="center-scene"><span class="center-pet">🐰</span><span class="center-pet">🦊</span><span class="center-pet">🐸</span></div><div class="center-info"><strong>Lovebird Breeding Center</strong><span>open all day</span></div><div class="parent-count" id="parent-count">Your new parents will move in here after their first baby.</div></div><button class="lab-button" id="lab-open">🧪 &nbsp;Open the village breeding center</button></div><div><div class="subheading"><strong>Recent little ones</strong><span id="village-view-all">SEE ALL →</span></div><div class="hybrid-list" id="hybrid-list"></div></div></aside></main><div class="footer-note">Made with love in Heartwood Hollow · Your ranch is saved on this device</div></div><div class="toast" id="toast"></div><div class="modal-backdrop" id="modal-backdrop"><div class="modal" id="modal"></div></div>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
+
+  const species = {
+    bunny:{name:'Bunny',emoji:'🐰',color:'#d9ad86'},
+    fox:{name:'Fox',emoji:'🦊',color:'#ed9a62'},
+    frog:{name:'Frog',emoji:'🐸',color:'#73ad78'},
+    cat:{name:'Cat',emoji:'🐱',color:'#b88f78'},
+    deer:{name:'Deer',emoji:'🦌',color:'#b98a64'},
+    bird:{name:'Bird',emoji:'🐦',color:'#82a6b5'},
+    panda:{name:'Panda',emoji:'🐼',color:'#6d7771'},
+    llama:{name:'Llama',emoji:'🦙',color:'#d7ba8b'},
+    turtle:{name:'Turtle',emoji:'🐢',color:'#70a66c'},
+    duck:{name:'Duck',emoji:'🦆',color:'#deb85f'},
+    polar:{name:'Polar Bear',emoji:'🐻‍❄️',color:'#e4ebe8'},
+    penguin:{name:'Penguin',emoji:'🐧',color:'#5c6b70'}
+  };
+
+  const levels = [
+    {name:'Sunbeam Meadow',icon:'🌼',desc:'A perfect first day on the ranch',animals:['bunny','fox','frog'],goal:3,colors:['#badba1','#8dba78'],unlock:0},
+    {name:'Whispering Woods',icon:'🌲',desc:'A shady grove full of woodland friends',animals:['cat','deer','fox','bird'],goal:4,colors:['#a9c58d','#718f63'],unlock:3},
+    {name:'Pondside Picnic',icon:'🪷',desc:'Splashy adventures beside the pond',animals:['frog','duck','turtle','bird'],goal:5,colors:['#9ed1bd','#65a99a'],unlock:7},
+    {name:'Cloudtop Pastures',icon:'☁️',desc:'Soft skies and fluffy alpine neighbours',animals:['llama','bunny','bird','panda'],goal:6,colors:['#b8cbd8','#91aebe'],unlock:12},
+    {name:'Frosty Fell',icon:'❄️',desc:'Cozy cabins in a sparkling winter wonderland',animals:['polar','penguin','llama','bunny'],goal:7,colors:['#b9d7df','#89b6c3'],unlock:18}
+  ];
+
+  const defaultSave = {hearts:12,coins:0,unlocked:1,currentLevel:0,hybrids:[],parents:[],breds:{},collected:{},levelWins:[0,0,0,0,0]};
+  let state;
+  try { state = {...defaultSave,...JSON.parse(localStorage.getItem('heartwood-save')||'{}')}; }
+  catch(e) { state = {...defaultSave}; }
+
+  const canvas = $('#game'), ctx = canvas.getContext('2d');
+  let animals=[],pair=[],projectiles=[],particles=[],selectedTab='ranch',breeding=false,toastTimer;
+
+  function save(){localStorage.setItem('heartwood-save',JSON.stringify(state));}
+  function current(){return levels[state.currentLevel];}
+
+  function seededList(a,b){
+    let key=a+'-'+b, reverse=b+'-'+a;
+    const hybrids={
+      'bunny-fox':['Bunfox','🦊🐰'], 'bunny-frog':['Bunhopper','🐰🐸'], 'fox-frog':['Foxhopper','🦊🐸'],
+      'cat-deer':['Deercat','🐱🦌'], 'cat-fox':['Foxy Cat','🐱🦊'], 'deer-bird':['Fawnwing','🦌🐦'],
+      'frog-duck':['Ducky Froggy','🐸🦆'], 'frog-turtle':['Turtfrog','🐸🐢'], 'duck-turtle':['Ducktle','🦆🐢'],
+      'llama-bunny':['Woolbun','🦙🐰'], 'llama-bird':['Cloudling','🦙🐦'], 'panda-llama':['Woolanda','🐼🦙'],
+      'polar-penguin':['Ice Penguin','🐻‍❄️🐧'], 'polar-bunny':['Snowbun','🐻‍❄️🐰'], 'penguin-bunny':['Fluffy Puff','🐧🐰']
+    };
+    let h=hybrids[key]||hybrids[reverse];
+    if(!h){h=[species[a].name+'-'+species[b].name,species[a].emoji+species[b].emoji];}
+    return h;
+  }
+
+  function setupAnimals(){
+    const l=current(), w=canvas.width,h=canvas.height;
+    animals=[];
+    const positions=[[.18,.55],[.34,.66],[.53,.48],[.70,.62],[.82,.48],[.62,.76],[.27,.78],[.45,.38]];
+    l.animals.forEach((id,i)=>{
+      const p=positions[i]; animals.push({id,x:p[0]*w,y:p[1]*h,vx:(i%2?-.35:.35),vy:0,base:p[1]*h,phase:i*1.7,scale:i%3?1:.88});
+    });
+  }
+
+  function rounded(x,y,w,h,r,fill){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=fill;ctx.fill();}
+  function draw(){
+    const l=current(),w=canvas.width,h=canvas.height;
+    const g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,l.colors[0]);g.addColorStop(1,l.colors[1]);ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+    ctx.fillStyle='rgba(255,255,255,.18)';ctx.beginPath();ctx.arc(900,95,68,0,7);ctx.fill();
+    // hills and trees
+    ctx.fillStyle='rgba(78,122,78,.32)';ctx.beginPath();ctx.moveTo(0,220);ctx.quadraticCurveTo(180,120,380,220);ctx.quadraticCurveTo(650,105,900,220);ctx.lineTo(w,220);ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.fill();
+    ctx.fillStyle='rgba(247,225,155,.18)';ctx.fillRect(0,330,w,230);
+    for(let i=0;i<12;i++){ctx.fillStyle=i%2?'#5d8958':'#6f9b62';ctx.beginPath();ctx.arc(40+i*100,175+(i%3)*18,35,0,7);ctx.fill();ctx.fillStyle='#7f5f42';ctx.fillRect(34+i*100,190+(i%3)*18,12,50);}
+    // flowers
+    for(let i=0;i<24;i++){const x=(i*137%w),y=390+(i*71%150);ctx.fillStyle=i%2?'#fff4d6':'#f2b1bc';ctx.beginPath();ctx.arc(x,y,5,0,7);ctx.fill();}
+
+    for(const a of animals){
+      a.x+=a.vx;a.y=a.base+Math.sin(performance.now()/700+a.phase)*5;if(a.x<80||a.x>w-80)a.vx*=-1;
+      const selected=pair.includes(a);
+      if(selected){ctx.beginPath();ctx.arc(a.x,a.y+12,54,0,7);ctx.strokeStyle='#f9d3dc';ctx.lineWidth=8;ctx.stroke();}
+      ctx.font=`${58*a.scale}px serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(species[a.id].emoji,a.x,a.y);
+      ctx.font='700 14px DM Sans';ctx.fillStyle='#ffffff';rounded(a.x-38,a.y+47,76,22,11,'rgba(68,91,63,.58)');ctx.fillStyle='#fff';ctx.fillText(species[a.id].name,a.x,a.y+58);
+    }
+
+    for(let i=projectiles.length-1;i>=0;i--){const p=projectiles[i];p.x+=p.vx;p.y+=p.vy;p.life--;ctx.font='28px serif';ctx.textAlign='center';ctx.fillText('💖',p.x,p.y);if(p.life<=0){projectiles.splice(i,1);finishBreeding(p);}}
+    for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.x+=p.vx;p.y+=p.vy;p.life--;ctx.globalAlpha=Math.max(p.life/40,0);ctx.font='22px serif';ctx.fillText(p.t,p.x,p.y);ctx.globalAlpha=1;if(p.life<=0)particles.splice(i,1);}
+    requestAnimationFrame(draw);
+  }
+
+  function renderLevels(){
+    $('#level-list').innerHTML=levels.map((l,i)=>{const locked=i>=state.unlocked;return `<button class="level-card ${i===state.currentLevel?'active':''} ${locked?'locked':''}" data-level="${i}" ${locked?'disabled':''}><div class="level-art">${l.icon}</div><div><strong>${l.name}</strong><small>${locked?'🔒 '+l.unlock+' babies':'Level '+(i+1)}</small></div></button>`}).join('');
+    $$('.level-card').forEach(b=>b.onclick=()=>{state.currentLevel=+b.dataset.level;pair=[];setupAnimals();renderAll();});
+  }
+
+  function slot(el,a){if(!a){el.innerHTML='<span class="mini-animal">?</span><span>Choose an animal</span>';return;}el.innerHTML=`<span class="mini-animal">${species[a.id].emoji}</span><span>${species[a.id].name}</span>`;}
+  function renderPair(){slot($('#slot-one'),pair[0]);slot($('#slot-two'),pair[1]);$('#fire-button').disabled=pair.length!==2||breeding||state.hearts<1;if(pair.length===2){$('#target-hint').textContent=species[pair[0].id].name+' + '+species[pair[1].id].name;}}
+
+  function addParticles(x,y){for(let i=0;i<16;i++)particles.push({x,y,vx:(Math.random()-0.5)*5,vy:-Math.random()*5-1,life:35+Math.random()*20,t:['💗','✨','💕'][i%3]});}
+
+  function hybridName(a,b){return seededList(a,b)[0];}
+  function fire(){
+    if(pair.length!==2||breeding||state.hearts<1)return;
+    state.hearts--;save();renderResources();breeding=true;renderPair();
+    const a=pair[0],b=pair[1],tx=(a.x+b.x)/2,ty=(a.y+b.y)/2;
+    projectiles.push({x:a.x,y:a.y,vx:(tx-a.x)/30,vy:(ty-a.y)/30,life:30,target:a,target2:b});
+  }
+
+  function finishBreeding(p){
+    const a=p.target.id,b=p.target2.id,h=seededList(a,b),id=a+'-'+b;
+    const baby={id,name:h[0],emoji:h[1]||'🐣',parents:[a,b],at:Date.now()};
+    if(!state.collected[id])state.collected[id]=baby;state.hybrids.unshift(baby);state.breds[id]=(state.breds[id]||0)+1;
+    state.parents=[...new Map([...state.parents,{id:a,emoji:species[a].emoji,name:species[a].name},{id:b,emoji:species[b].emoji,name:species[b].name}].map(x=>[x.id,x])).values()].slice(-6);
+    state.coins+=18;state.levelWins[state.currentLevel]=(state.levelWins[state.currentLevel]||0)+1;
+    const wins=state.levelWins[state.currentLevel];if(wins>=current().goal&&state.unlocked<levels.length&&state.currentLevel===state.unlocked-1)state.unlocked=Math.min(levels.length,state.unlocked+1);
+    addParticles(p.x,p.y);pair=[];breeding=false;save();renderAll();showToast(`A tiny ${baby.name} was born! +18 🪙`);
+  }
+
+  function renderResources(){ $('#heart-count').textContent=state.hearts;$('#coin-count').textContent=state.coins; }
+  function renderVillage(){
+    $('#hybrid-count').textContent=state.hybrids.length+' BABIES';
+    $('#parent-count').textContent=state.parents.length?state.parents.slice(-3).map(p=>p.emoji).join(' ')+' are happily settled at the center.': 'Your new parents will move in here after their first baby.';
+    $('#hybrid-list').innerHTML=state.hybrids.length?state.hybrids.slice(0,8).map(h=>`<div class="hybrid-item"><span class="hybrid-avatar">${h.emoji}</span><div><strong>${h.name}</strong><span>${species[h.parents[0]].name} + ${species[h.parents[1]].name}</span></div></div>`).join(''):'<div class="empty-village">Your village is waiting for its first little one. 💗</div>';
+  }
+  function renderAll(){
+    renderResources();renderLevels();renderPair();renderVillage();
+    const l=current();$('#level-name').textContent=l.name;$('#level-description').textContent=l.desc;$('#biome-icon').textContent=l.icon;
+    $('#habitat-chip').textContent=l.icon+' '+l.name.toUpperCase();$('#animal-chip').textContent=l.animals.map(id=>species[id].emoji).join(' ')+' '+l.animals.length+' FRIENDS';
+    $('#level-count').textContent=(state.currentLevel+1)+' / '+levels.length;const pct=Math.min(100,(state.levelWins[state.currentLevel]||0)/l.goal*100);$('#progress-text').textContent=(state.levelWins[state.currentLevel]||0)+' / '+l.goal;$('#level-progress').style.width=pct+'%' ;
+  }
+
+  function showToast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2600);}
+
+  function openModal(type){
+    const backdrop=$('#modal-backdrop'),modal=$('#modal');backdrop.classList.add('show');
+    if(type==='lab'){
+      const combos=[...new Set(state.hybrids.map(h=>h.parents.join('-')))];
+      modal.innerHTML=`<div class="modal-head"><div><div class="eyebrow">Village breeding center</div><h2>Lovebird Nursery</h2></div><button class="modal-close">×</button></div><div class="lab-grid"><div class="lab-card"><strong>Settled parents</strong><div class="lab-parents">${state.parents.length?state.parents.map(p=>`<span title="${p.name}">${p.emoji}</span>`).join(''):'<span>🌱</span>'}</div></div><div class="lab-card"><strong>Your discoveries</strong><div class="lab-total">${Object.keys(state.collected).length}</div><small>unique hybrids</small></div></div><div class="lab-combos">${combos.length?combos.slice(0,8).map(c=>{const [a,b]=c.split('-');const h=seededList(a,b);return `<div><span>${h[1]}</span><strong>${h[0]}</strong></div>`}).join(''):'<p>No babies yet — fire your first heart in the meadow!</p>'}</div>`;
+    }else{
+      modal.innerHTML=`<div class="modal-head"><div><div class="eyebrow">Field guide</div><h2>Hybrid Collection</h2></div><button class="modal-close">×</button></div><div class="collection-grid">${Object.keys(state.collected).length?Object.values(state.collected).map(h=>`<div class="collection-card"><span>${h.emoji}</span><strong>${h.name}</strong><small>${species[h.parents[0]].name} + ${species[h.parents[1]].name}</small></div>`).join(''):'<div class="empty-village">No hybrids collected yet.</div>'}</div>`;
+    }
+    $('.modal-close').onclick=()=>backdrop.classList.remove('show');
+  }
+
+  canvas.addEventListener('pointerdown',e=>{if(breeding)return;const r=canvas.getBoundingClientRect();const x=(e.clientX-r.left)*canvas.width/r.width,y=(e.clientY-r.top)*canvas.height/r.height;let hit=null;for(const a of animals){if(Math.hypot(a.x-x,a.y-y)<55){hit=a;break;}}if(!hit)return;if(pair.includes(hit)){pair=pair.filter(a=>a!==hit);}else if(pair.length<2){pair.push(hit);}else{pair=[pair[1],hit];}renderPair();});
+
+  $('#fire-button').onclick=fire;$('#lab-open').onclick=()=>openModal('lab');$('#village-view-all').onclick=()=>openModal('lab');$('#modal-backdrop').onclick=e=>{if(e.target.id==='modal-backdrop')e.target.classList.remove('show');};
+  $$('.nav button').forEach(b=>b.onclick=()=>{$$('.nav button').forEach(n=>n.classList.remove('active'));b.classList.add('active');const tab=b.dataset.tab;$('#page-heading').textContent=tab==='ranch'?'The breeding meadow':tab==='village'?'Your hybrid village':'Hybrid collection';if(tab==='collection')openModal('collection');if(tab==='village')openModal('lab');});
+
+  setupAnimals();renderAll();draw();
+})();
+</script></body></html>
