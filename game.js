@@ -22,7 +22,14 @@ function spawn(type,x){const y=(surface(x)-1)*TILE; mobs.push({type,x:x*TILE,y,w
 let selected=0;const hotbar=document.querySelector('#hotbar');
 function drawHotbar(){hotbar.innerHTML='';types.forEach((t,i)=>{const d=document.createElement('div');d.className='slot'+(selected===i?' selected':'');d.innerHTML=`<span class="num">${i+1}</span>${inventory[t]?`<span class="block-icon" style="background:${colors[t]}"></span><span class="slot-count">${inventory[t]}</span>`:'<span class="empty-slot"></span>'}`;d.addEventListener('click',()=>{selected=i;drawHotbar();});hotbar.appendChild(d);});}
 drawHotbar();
-const keys={};addEventListener('keydown',e=>{keys[e.code]=true;if(/^Digit[1-6]$/.test(e.code)){selected=+e.code.slice(5)-1;drawHotbar();}if(e.code==='Escape'&&playing){paused=!paused;document.querySelector('#pause-screen').classList.toggle('hidden',!paused);}});addEventListener('keyup',e=>keys[e.code]=false);
+const keys={};let jumpQueued=false;
+addEventListener('keydown',e=>{
+  keys[e.code]=true;
+  if((e.code==='Space'||e.code==='KeyW'||e.code==='ArrowUp')&&!e.repeat)jumpQueued=true;
+  if(/^Digit[1-6]$/.test(e.code)){selected=+e.code.slice(5)-1;drawHotbar();}
+  if(e.code==='Escape'&&playing){paused=!paused;document.querySelector('#pause-screen').classList.toggle('hidden',!paused);}
+});
+addEventListener('keyup',e=>keys[e.code]=false);
 function message(text){const t=document.querySelector('#toast');t.textContent=text;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),1800);}
 function blockAtPixel(px,py){const wx=Math.floor((px+cameraX)/TILE),wy=Math.floor((py+cameraY)/TILE);return{x:wx,y:wy,type:getBlock(wx,wy)};}
 let pointer={x:W/2,y:H/2};canvas.addEventListener('pointermove',e=>{pointer.x=e.clientX;pointer.y=e.clientY;});
@@ -69,7 +76,7 @@ m.attack=Math.max(0,m.attack-dt);
 moveBody(m,dt,950);
 }
 function update(dt){if(!playing||paused)return;dayClock+=dt;if(player.invuln>0)player.invuln-=dt;
-  let ax=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0);player.vx+=ax*dt*1300;if(!ax)player.vx*=Math.pow(.001,dt);player.vx=Math.max(-230,Math.min(230,player.vx));player.face=ax||player.face;if((keys.Space||keys.KeyW||keys.ArrowUp)&&player.ground){player.vy=-430;player.ground=false;}moveBody(player,dt,1100);
+  let ax=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0);player.vx+=ax*dt*1300;if(!ax)player.vx*=Math.pow(.001,dt);player.vx=Math.max(-230,Math.min(230,player.vx));player.face=ax||player.face;if(jumpQueued&&player.ground){player.vy=-430;player.ground=false;}jumpQueued=false;moveBody(player,dt,1100);
   if(player.y>H*2.5+cameraY){player.hp=5;player.x=0;player.y=(surface(0)-2.4)*TILE;player.vy=0;updateHealth();}
   mobs.forEach(m=>updateMob(m,dt));
   for(let i=arrows.length-1;i>=0;i--){const a=arrows[i];a.life-=dt;a.vy+=420*dt;a.x+=a.vx*dt;a.y+=a.vy*dt;if(a.x>player.x&&a.x<player.x+player.w&&a.y>player.y&&a.y<player.y+player.h){damagePlayer(1);arrows.splice(i,1);}else if(a.life<=0||overlapsSolid(a.x,a.y,3,3))arrows.splice(i,1);}
@@ -88,8 +95,8 @@ document.querySelector('#play-button').addEventListener('click',startGame);
 document.querySelector('#resume-button').addEventListener('click',()=>{paused=false;document.querySelector('#pause-screen').classList.add('hidden');last=performance.now();});
 
 const stick=document.querySelector('#joystick'),stickDot=document.querySelector('#stick');let stickId=null;
-stick.addEventListener('pointerdown',e=>{stickId=e.pointerId;stick.setPointerCapture(e.pointerId);});stick.addEventListener('pointermove',e=>{if(e.pointerId!==stickId)return;const r=stick.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),len=Math.hypot(dx,dy)||1,max=32,f=Math.min(1,max/len);stickDot.style.transform=`translate(${dx*f}px,${dy*f}px)`;keys.KeyA=dx*f<-8;keys.KeyD=dx*f>8;if(dy*f<-18)keys.Space=true;});function releaseStick(e){if(e.pointerId!==stickId)return;stickId=null;stickDot.style.transform='';keys.KeyA=false;keys.KeyD=false;keys.Space=false;}stick.addEventListener('pointerup',releaseStick);stick.addEventListener('pointercancel',releaseStick);
-document.querySelector('#touch-jump').addEventListener('pointerdown',()=>keys.Space=true);document.querySelector('#touch-jump').addEventListener('pointerup',()=>keys.Space=false);
+stick.addEventListener('pointerdown',e=>{stickId=e.pointerId;stick.setPointerCapture(e.pointerId);});stick.addEventListener('pointermove',e=>{if(e.pointerId!==stickId)return;const r=stick.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),len=Math.hypot(dx,dy)||1,max=32,f=Math.min(1,max/len);stickDot.style.transform=`translate(${dx*f}px,${dy*f}px)`;keys.KeyA=dx*f<-8;keys.KeyD=dx*f>8;if(dy*f<-18)jumpQueued=true;});function releaseStick(e){if(e.pointerId!==stickId)return;stickId=null;stickDot.style.transform='';keys.KeyA=false;keys.KeyD=false;}stick.addEventListener('pointerup',releaseStick);stick.addEventListener('pointercancel',releaseStick);
+document.querySelector('#touch-jump').addEventListener('pointerdown',()=>{jumpQueued=true;});
 document.querySelector('#touch-mine').addEventListener('pointerdown',e=>{e.preventEvent?.();const r=canvas.getBoundingClientRect();pointer={x:r.width*.5,y:r.height*.58};mine();});
 document.querySelector('#touch-build').addEventListener('pointerdown',()=>{pointer={x:W*.5,y:H*.58};build();});
 })();
